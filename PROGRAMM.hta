@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTMLPROGRAMM</title>
+    <HTA:APPLICATION 
+        ID="HTAApp"
+        APPLICATIONNAME="HTAApp"
+        BORDER="thin"
+        BORDERSTYLE="normal"
+        ICON="src/favicon.ico"
+        SINGLEINSTANCE="yes"
+        WINDOWSTATE="normal"
+    />
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .button {
+            background-color: purple;
+            color: yellow;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #8a2be2;
+        }
+        .small-button {
+            background-color: purple;
+            color: yellow;
+            border: none;
+            padding: 10px 15px;
+            margin-left: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        h1 {
+            color: navy;
+        }
+        .input-box {
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            border-radius: 5px;
+            border: 2px solid purple;
+        }
+        .input-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .clickable-image {
+            width: 100px;
+            height: auto;
+            margin: 10px;
+            cursor: pointer;
+            border: 2px solid purple;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .clickable-image:hover {
+            transform: scale(1.05);
+        }
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px auto;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>ZZZ</h1>
+    <!-- Контейнер для трёх изображений -->
+    <div class="image-container">
+        <img src="src/r.png" class="clickable-image" onclick="openImageResizer()" alt="Image 1">
+        <img src="src/dikieogurecji1bezfona.jpg" class="clickable-image" onclick="openSmartmanVideo()" alt="Image 2">
+        <img src="src/tt.jpg" class="clickable-image" onclick="openTikTok()" alt="TikTok">
+    </div>
+    
+    <div class="input-group">
+        <input type="text" class="input-box" id="secretCode" placeholder="Введите код...">
+        <button class="small-button" onclick="checkCode()">Enter</button>
+    </div>
+    <br>
+    <button class="button" onclick="runDeepSeek()">DeepSeek1</button>
+    <button class="button" onclick="runNFHLauncher()">NFHlaucnherRU</button>
+
+    <script>
+        // Функция для открытия сайта при клике на первое изображение
+        function openImageResizer() {
+            var shell = new ActiveXObject("WScript.Shell");
+            shell.Run("https://imageresizer.com");
+        }
+
+        // Функция для открытия видео при клике на второе изображение
+        function openSmartmanVideo() {
+            var shell = new ActiveXObject("WScript.Shell");
+            var htaDir = window.location.pathname.replace(/\\[^\\]*$/, '');
+            var videoPath = htaDir + "\\src\\smartman.mp4";
+            
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if (fso.FileExists(videoPath)) {
+                shell.Run('"' + videoPath + '"');
+            } else {
+                alert("Видеофайл не найден по пути:\n" + videoPath);
+            }
+        }
+
+        // Функция для открытия TikTok при клике на третье изображение
+        function openTikTok() {
+            var shell = new ActiveXObject("WScript.Shell");
+            shell.Run("https://www.tiktok.com/@vertoluh?_t=ZM-8yWIWR3ODvc&_r=1");
+        }
+
+        document.getElementById("secretCode").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkCode();
+            }
+        });
+
+        function checkCode() {
+            var code = document.getElementById("secretCode").value.toLowerCase();
+            if (code === "vvpphh77") {
+                openImage();
+            } 
+            else if (code === "vika") {
+                openVikaVideo();
+            }
+            else if (code === "goon") {
+                openGoonVideo();
+            }
+            else if (code === "bsod") {  // Добавлена проверка для BSoD
+                openBlueScreen();
+            }
+        }
+
+        // Новая функция для запуска синего экрана
+        function openBlueScreen() {
+            var shell = new ActiveXObject("WScript.Shell");
+            var htaDir = window.location.pathname.replace(/\\[^\\]*$/, '');
+            var scrPath = htaDir + "\\src\\SysInternalsBluescreen.scr";
+            
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if (fso.FileExists(scrPath)) {
+                // Запускаем screensaver с параметром /s (запуск в полноэкранном режиме)
+                shell.Run('"' + scrPath + '" /s');
+            } else {
+                alert("Файл синего экрана не найден по пути:\n" + scrPath);
+            }
+        }
+
+        function openGoonVideo() {
+            var shell = new ActiveXObject("WScript.Shell");
+            var htaDir = window.location.pathname.replace(/\\[^\\]*$/, '');
+            var videoPath = htaDir + "\\src\\goon.mp4";
+            
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if (fso.FileExists(videoPath)) {
+                shell.Run('"' + videoPath + '"');
+            } else {
+                alert("Видеофайл не найден по пути:\n" + videoPath);
+            }
+        }
+
+        function openVikaVideo() {
+            var shell = new ActiveXObject("WScript.Shell");
+            var htaDir = window.location.pathname.replace(/\\[^\\]*$/, '');
+            var videoPath = htaDir + "\\src\\vika.mp4";
+            
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if (fso.FileExists(videoPath)) {
+                shell.Run('"' + videoPath + '"');
+            } else {
+                alert("Видеофайл не найден по пути:\n" + videoPath);
+            }
+        }
+
+        function openImage() {
+            var shell = new ActiveXObject("WScript.Shell");
+            var htaDir = window.location.pathname.replace(/\\[^\\]*$/, '');
+            var imagePath = htaDir + "\\src\\iuefb.JPG";
+            
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if (fso.FileExists(imagePath)) {
+                shell.Run('"' + imagePath + '"');
+            } else {
+                alert("Изображение не найдено по пути:\n" + imagePath);
+            }
+        }
+
+        function runDeepSeek() {
+            var shell = new ActiveXObject("WScript.Shell");
+            shell.Run("https://deepseek.com");
+        }
+
+        function runNFHLauncher() {
+            var shell = new ActiveXObject("WScript.Shell");
+            var htaDir = window.location.pathname.replace(/\\[^\\]*$/, '');
+            var launcherPath = htaDir + "\\src\\nfhlaucnher\\launcher.hta";
+            
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if (fso.FileExists(launcherPath)) {
+                shell.Run('"' + launcherPath + '"');
+            } else {
+                alert("Файл не найден:\n" + launcherPath);
+            }
+        }
+    </script>
+</body>
+</html>
